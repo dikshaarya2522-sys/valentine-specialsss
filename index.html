@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body{
+  margin:0;
+  font-family: Georgia, serif;
+  background: linear-gradient(120deg,#ff5f8f,#ff9a9e);
+  overflow:hidden;
+  text-align:center;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:0.6;
+}
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-110vh);}
+}
+
+/* sections */
+.section{ display:none; padding:40px; }
+.show{ display:block; }
+
+/* buttons */
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:white;
+  color:#b03060;
+  margin-top:20px;
+}
+
+/* envelope */
+.envelope{
+  width:360px;
+  height:230px;
+  background:white;
+  margin:40px auto;
+  position:relative;
+  border:2px solid #ddd;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.wax{
+  width:95px;
+  height:95px;
+  background:darkred;
+  border-radius:50%;
+  color:white;
+  line-height:95px;
+  font-weight:bold;
+  position:absolute;
+  top:65px;
+  left:132px;
+}
+
+/* ===== VINTAGE LETTER ===== */
+.letter{
+  position:relative;
+  background: linear-gradient(#e7c89c,#cfa36a);
+  padding:45px;
+  max-width:620px;
+  margin:30px auto;
+  text-align:left;
+  font-size:18px;
+  line-height:1.9;
+  color:#4b2e14;
+  animation:slideUp 1.2s ease;
+  box-shadow:0 25px 50px rgba(0,0,0,0.45);
+}
+
+/* burnt edges */
+.letter:before{
+  content:"";
+  position:absolute;
+  inset:-12px;
+  background:
+    radial-gradient(circle at top left, transparent 60%, rgba(80,40,10,0.6)),
+    radial-gradient(circle at top right, transparent 60%, rgba(80,40,10,0.6)),
+    radial-gradient(circle at bottom left, transparent 60%, rgba(80,40,10,0.6)),
+    radial-gradient(circle at bottom right, transparent 60%, rgba(80,40,10,0.6));
+  z-index:-1;
+}
+
+/* paper texture */
+.letter:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events:none;
+}
+
+.signature{
+  font-weight:bold;
+  font-style:italic;
+}
+
+/* animations */
+@keyframes slideUp{
+  from{transform:translateY(80px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts -->
+<script>
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- 1 -->
+<div id="s1" class="section show">
+  <h1>You have a message 💌</h1>
+  <button onclick="go2()">Click</button>
+</div>
+
+<!-- 2 -->
+<div id="s2" class="section">
+  <h1>HAPPY VALENTINE DAY<br>Baby Gurl ❤️</h1>
+  <button onclick="go3()">You have a letter ✉️</button>
+</div>
+
+<!-- 3 -->
+<div id="s3" class="section">
+  <div class="envelope" onclick="go4()">
+    <div class="wax">OPEN</div>
+  </div>
+</div>
+
+<!-- 4 LETTER -->
+<div id="s4" class="section">
+  <div class="letter">
+    <p>
+      Lil One,<br><br>
+
+      Some moments deserve to be written,
+      not spoken.<br><br>
+
+      This letter isn’t about a special day,  
+      it’s about someone who makes ordinary days  
+      feel a little softer and brighter.<br><br>
+
+      Your smile has a quiet magic,  
+      your presence feels comforting,  
+      and the way you exist so effortlessly  
+      is something truly rare.<br><br>
+
+      This isn’t meant to impress you,  
+      or ask for anything in return.  
+      It’s simply a reminder that you are appreciated,  
+      noticed, and valued more than you realize.<br><br>
+
+      Some people leave a mark without trying.  
+      You are one of them.<br><br>
+
+      Always,<br>
+      <span class="signature">Your Sunshine ☀️</span>
+    </p>
+
+    <button onclick="go5()">Tap for more ✨</button>
+  </div>
+</div>
+
+<!-- 5 -->
+<div id="s5" class="section">
+  <h2>
+    Hope you enjoyed your Valentine week 💗<br>
+    I tried my best to make it special.<br><br>
+    Love you.
+  </h2>
+</div>
+
+<script>
+function hideAll(){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+}
+function go2(){ hideAll(); s2.classList.add('show'); }
+function go3(){ hideAll(); s3.classList.add('show'); }
+function go4(){ hideAll(); s4.classList.add('show'); }
+function go5(){ hideAll(); s5.classList.add('show'); }
+</script>
+
+</body>
+</html>
